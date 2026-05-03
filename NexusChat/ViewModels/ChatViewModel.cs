@@ -40,14 +40,13 @@ public sealed class ChatViewModel : BaseViewModel
                 ApplyFilter();
             }
         });
-        AddReactionCommand = new RelayCommand<object?>(o =>
+        AddReactionCommand = new RelayCommand<Message?>(m =>
         {
-            if (o is object[] arr && arr.Length == 2 && arr[0] is Message m && arr[1] is string emoji)
-            {
-                var existing = m.Reactions.FirstOrDefault(r => r.Emoji == emoji);
-                if (existing != null) existing.Count++;
-                else m.Reactions.Add(new MessageReaction { Emoji = emoji, Count = 1 });
-            }
+            if (m == null) return;
+            const string emoji = "👍";
+            var existing = m.Reactions.FirstOrDefault(r => r.Emoji == emoji);
+            if (existing != null) existing.Count++;
+            else m.Reactions.Add(new MessageReaction { Emoji = emoji, Count = 1 });
         });
         DeleteMessageCommand = new RelayCommand<Message?>(m =>
         {

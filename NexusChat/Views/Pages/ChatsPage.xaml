@@ -171,14 +171,8 @@
                                                       Command="{Binding DataContext.StartReplyCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
                                                       CommandParameter="{Binding}" />
                                             <MenuItem Header="Поставить реакцию"
-                                                      Command="{Binding DataContext.AddReactionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}">
-                                                <MenuItem.CommandParameter>
-                                                    <x:Array Type="{x:Type sys:Object}" xmlns:sys="clr-namespace:System;assembly=mscorlib">
-                                                        <Binding />
-                                                        <sys:String>👍</sys:String>
-                                                    </x:Array>
-                                                </MenuItem.CommandParameter>
-                                            </MenuItem>
+                                                      Command="{Binding DataContext.AddReactionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                                                      CommandParameter="{Binding}" />
                                             <Separator />
                                             <MenuItem Header="Удалить"
                                                       Command="{Binding DataContext.DeleteMessageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
