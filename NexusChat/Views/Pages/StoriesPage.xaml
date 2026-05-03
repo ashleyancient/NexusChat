@@ -1,0 +1,79 @@
+<UserControl x:Class="NexusChat.Views.Pages.StoriesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:NexusChat.Views.Controls"
+             SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.25" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+
+    <Grid Background="{DynamicResource PrimaryBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Истории" Style="{StaticResource HeaderText}" Margin="32,24,0,0" />
+
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="20,16,20,8">
+            <ItemsControl ItemsSource="{Binding Stories}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource IconButton}" Padding="0" Margin="0"
+                                Command="{Binding DataContext.ViewStoryCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                                CommandParameter="{Binding}">
+                            <controls:StoryCircle DataContext="{Binding}" />
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <ScrollViewer Grid.Row="2" Margin="20,0">
+            <ItemsControl ItemsSource="{Binding Stories}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="6" CornerRadius="14" Height="220">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#7B61FF" Offset="0" />
+                                    <GradientStop Color="#00D4FF" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Grid>
+                                <TextBlock Text="{Binding Caption}" Foreground="White"
+                                           FontSize="22" FontWeight="SemiBold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Border Background="#33000000" CornerRadius="0,0,14,14" Padding="14,8"
+                                        VerticalAlignment="Bottom">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Author.FullName}" Foreground="White" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding PublishedAt, Converter={StaticResource TimeAgoConverter}}"
+                                                   Foreground="#CCFFFFFF" FontSize="11" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,28 @@
+<UserControl x:Class="NexusChat.Views.Controls.AvatarControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:NexusChat.Converters"
+             SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <UserControl.Resources>
+        <converters:GradientStopsConverter x:Key="GradStops" />
+    </UserControl.Resources>
+    <Grid x:Name="Root" Width="44" Height="44">
+        <Ellipse x:Name="Bg">
+            <Ellipse.Fill>
+                <MultiBinding Converter="{StaticResource GradStops}">
+                    <Binding Path="GradientStart" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                    <Binding Path="GradientEnd" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                </MultiBinding>
+            </Ellipse.Fill>
+        </Ellipse>
+        <TextBlock x:Name="InitialsBlock"
+                   Text="{Binding Initials, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   Foreground="White" FontWeight="SemiBold"
+                   FontSize="{Binding InitialsSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <Ellipse x:Name="OnlineDot" Width="12" Height="12" Fill="{DynamicResource OnlineBrush}"
+                 HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                 Stroke="{DynamicResource SurfaceBrush}" StrokeThickness="2"
+                 Visibility="{Binding IsOnline, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource OnlineToVisibilityConverter}}" />
+    </Grid>
+</UserControl>

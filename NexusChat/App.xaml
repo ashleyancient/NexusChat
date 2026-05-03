@@ -1,0 +1,44 @@
+<Application x:Class="NexusChat.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:NexusChat.Converters"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/Colors.xaml" />
+                <ResourceDictionary Source="Styles/Buttons.xaml" />
+                <ResourceDictionary Source="Styles/Inputs.xaml" />
+                <ResourceDictionary Source="Styles/Lists.xaml" />
+                <ResourceDictionary Source="Styles/Misc.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converters:BoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" Invert="True" />
+            <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <converters:NullToVisibilityConverter x:Key="InverseNullToVisibilityConverter" Invert="True" />
+            <converters:ZeroToVisibilityConverter x:Key="ZeroToVisibilityConverter" />
+            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter" />
+            <converters:HexToBrushConverter x:Key="HexToBrushConverter" />
+            <converters:GradientStopsConverter x:Key="GradientStopsConverter" />
+            <converters:MessageAlignmentConverter x:Key="MessageAlignmentConverter" />
+            <converters:MessageBackgroundConverter x:Key="MessageBackgroundConverter" />
+            <converters:MessageStatusToTextConverter x:Key="MessageStatusToTextConverter" />
+            <converters:MessageStatusToBrushConverter x:Key="MessageStatusToBrushConverter" />
+            <converters:TimeAgoConverter x:Key="TimeAgoConverter" />
+            <converters:LastSeenConverter x:Key="LastSeenConverter" />
+            <converters:OnlineStatusConverter x:Key="OnlineStatusConverter" />
+            <converters:OnlineToVisibilityConverter x:Key="OnlineToVisibilityConverter" />
+            <converters:EqualityToBoolConverter x:Key="EqualityToBoolConverter" />
+            <converters:EqualityToVisibilityConverter x:Key="EqualityToVisibilityConverter" />
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+
+            <sys:Double x:Key="FontSizeRegular">13</sys:Double>
+            <sys:Double x:Key="FontSizeSubheader">15</sys:Double>
+            <sys:Double x:Key="FontSizeHeader">17</sys:Double>
+            <sys:Double x:Key="FontSizeTitle">20</sys:Double>
+            <sys:Double x:Key="FontSizeHero">28</sys:Double>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

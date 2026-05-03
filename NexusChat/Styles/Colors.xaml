@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#0F1117" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1A1D27" />
+    <SolidColorBrush x:Key="CardBrush" Color="#222639" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#7B61FF" />
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#00D4FF" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#FF4757" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E8EAED" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#8B8FA8" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#2C2F45" />
+    <SolidColorBrush x:Key="OnlineBrush" Color="#2ED573" />
+    <SolidColorBrush x:Key="BubbleOutBrush" Color="#3D2E6B" />
+    <SolidColorBrush x:Key="BubbleInBrush" Color="#1E2235" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#CC000000" />
+
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#7B61FF" Offset="0" />
+        <GradientStop Color="#00D4FF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeroGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#7B61FF" Offset="0" />
+        <GradientStop Color="#00D4FF" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DangerGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#FF4757" Offset="0" />
+        <GradientStop Color="#E84393" Offset="1" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

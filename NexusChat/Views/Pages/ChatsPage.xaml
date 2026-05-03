@@ -1,0 +1,271 @@
+<UserControl x:Class="NexusChat.Views.Pages.ChatsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:NexusChat.ViewModels"
+             xmlns:controls="clr-namespace:NexusChat.Views.Controls"
+             SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <UserControl.Triggers>
+        <EventTrigger RoutedEvent="Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.25" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </UserControl.Triggers>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" CornerRadius="0,0,0,0" BorderThickness="0,0,1,0" BorderBrush="{DynamicResource BorderBrush}">
+            <Grid DataContext="{Binding ChatVm}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="14,14,14,8">
+                    <TextBlock Style="{StaticResource HeaderText}" Text="Чаты" />
+                    <Button Style="{StaticResource IconButton}" HorizontalAlignment="Right"
+                            Width="36" Height="36" MinWidth="0" MinHeight="0">
+                        <Path Width="14" Height="14" Stretch="Uniform" Stroke="{DynamicResource AccentBrush}"
+                              StrokeThickness="2" Data="M 7 1 L 7 13 M 1 7 L 13 7" />
+                    </Button>
+                </Grid>
+
+                <TextBox Grid.Row="1" Style="{StaticResource SearchBox}" Margin="14,4,14,8"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+
+                <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Margin="14,0,14,8">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton Style="{StaticResource PillButton}" Content="Все"
+                                     IsChecked="{Binding Filter, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Все}"
+                                     Command="{Binding ApplyFilterCommand}" CommandParameter="Все" />
+                        <RadioButton Style="{StaticResource PillButton}" Content="Непрочитанные"
+                                     IsChecked="{Binding Filter, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Непрочитанные}"
+                                     Command="{Binding ApplyFilterCommand}" CommandParameter="Непрочитанные" />
+                        <RadioButton Style="{StaticResource PillButton}" Content="Группы"
+                                     IsChecked="{Binding Filter, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Группы}"
+                                     Command="{Binding ApplyFilterCommand}" CommandParameter="Группы" />
+                        <RadioButton Style="{StaticResource PillButton}" Content="Каналы"
+                                     IsChecked="{Binding Filter, Converter={StaticResource EqualityToBoolConverter}, ConverterParameter=Каналы}"
+                                     Command="{Binding ApplyFilterCommand}" CommandParameter="Каналы" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ListView Grid.Row="3" ItemsSource="{Binding FilteredChats}"
+                          SelectedItem="{Binding SelectedChat, Mode=TwoWay}"
+                          VirtualizingPanel.IsVirtualizing="True"
+                          VirtualizingPanel.VirtualizationMode="Recycling"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <controls:ChatListItem>
+                                <controls:ChatListItem.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Закрепить / открепить"
+                                                  Command="{Binding DataContext.TogglePinCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ListView}}"
+                                                  CommandParameter="{Binding}" />
+                                        <MenuItem Header="Заглушить / включить звук"
+                                                  Command="{Binding DataContext.ToggleMuteCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ListView}}"
+                                                  CommandParameter="{Binding}" />
+                                        <Separator />
+                                        <MenuItem Header="Удалить чат"
+                                                  Command="{Binding DataContext.DeleteChatCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ListView}}"
+                                                  CommandParameter="{Binding}" />
+                                    </ContextMenu>
+                                </controls:ChatListItem.ContextMenu>
+                            </controls:ChatListItem>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Background="{DynamicResource PrimaryBrush}" DataContext="{Binding ChatVm}">
+            <Grid Visibility="{Binding HasSelectedChat, Converter={StaticResource BoolToVisibilityConverter}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" Padding="16,10"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <controls:AvatarControl Width="40" Height="40" InitialsSize="14"
+                                                    GradientStart="{Binding SelectedChat.AvatarColorStart}"
+                                                    GradientEnd="{Binding SelectedChat.AvatarColorEnd}"
+                                                    Initials="{Binding SelectedChat.Initials}"
+                                                    IsOnline="{Binding SelectedChat.IsOnline}" />
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding SelectedChat.Title}" FontWeight="SemiBold" FontSize="14" />
+                                <TextBlock Text="{Binding SelectedChat.Subtitle}" FontSize="11"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Style="{StaticResource IconButton}" Width="38" Height="38" MinWidth="0" MinHeight="0" ToolTip="Поиск">
+                                <Path Width="14" Height="14" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                      StrokeThickness="2" Data="M 8 2 A 6 6 0 1 1 8 14 A 6 6 0 1 1 8 2 M 12 12 L 16 16" />
+                            </Button>
+                            <Button Style="{StaticResource IconButton}" Width="38" Height="38" MinWidth="0" MinHeight="0" ToolTip="Вложения">
+                                <Path Width="14" Height="14" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                      StrokeThickness="2"
+                                      Data="M 14 4 L 8 10 A 3 3 0 0 0 12 14 L 18 8 A 5 5 0 0 0 10 0 L 4 6 A 7 7 0 0 0 14 16" />
+                            </Button>
+                            <Button Style="{StaticResource IconButton}" Width="38" Height="38" MinWidth="0" MinHeight="0" ToolTip="Звонок">
+                                <Path Width="14" Height="14" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                      StrokeThickness="2"
+                                      Data="M 4 6 C 4 14 10 20 18 20 L 18 16 L 14 14 L 12 16 C 9 14 6 11 4 8 L 6 6 L 4 2 Z" />
+                            </Button>
+                            <Button Style="{StaticResource IconButton}" Width="38" Height="38" MinWidth="0" MinHeight="0" ToolTip="Видео">
+                                <Path Width="14" Height="14" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                      StrokeThickness="2"
+                                      Data="M 2 6 L 14 6 L 14 18 L 2 18 Z M 14 10 L 22 6 L 22 18 L 14 14 Z" />
+                            </Button>
+                            <Button Style="{StaticResource IconButton}" Width="38" Height="38" MinWidth="0" MinHeight="0" ToolTip="Меню">
+                                <Path Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource TextSecondaryBrush}"
+                                      Data="M 7 4 A 1 1 0 1 0 7 6 A 1 1 0 1 0 7 4 M 7 11 A 1 1 0 1 0 7 13 A 1 1 0 1 0 7 11 M 7 18 A 1 1 0 1 0 7 20 A 1 1 0 1 0 7 18" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="#22000000" Padding="14,8"
+                        Visibility="{Binding HasReply, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="3" Background="{DynamicResource AccentBrush}" CornerRadius="2" />
+                            <StackPanel Margin="8,0,0,0">
+                                <TextBlock Text="{Binding ReplyTo.Sender.FullName}" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentSecondaryBrush}" FontSize="11" />
+                                <TextBlock Text="{Binding ReplyTo.Text}" FontSize="11"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </StackPanel>
+                        <Button Style="{StaticResource IconButton}" Width="28" Height="28" MinWidth="0" MinHeight="0"
+                                Command="{Binding CancelReplyCommand}" HorizontalAlignment="Right">
+                            <Path Width="10" Height="10" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                  StrokeThickness="2" Data="M 0 0 L 10 10 M 10 0 L 0 10" />
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Row="2" Padding="20,12" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding SelectedChat.Messages}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:MessageBubble>
+                                    <controls:MessageBubble.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Ответить"
+                                                      Command="{Binding DataContext.StartReplyCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                                                      CommandParameter="{Binding}" />
+                                            <MenuItem Header="Поставить реакцию"
+                                                      Command="{Binding DataContext.AddReactionCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}">
+                                                <MenuItem.CommandParameter>
+                                                    <x:Array Type="{x:Type sys:Object}" xmlns:sys="clr-namespace:System;assembly=mscorlib">
+                                                        <Binding />
+                                                        <sys:String>👍</sys:String>
+                                                    </x:Array>
+                                                </MenuItem.CommandParameter>
+                                            </MenuItem>
+                                            <Separator />
+                                            <MenuItem Header="Удалить"
+                                                      Command="{Binding DataContext.DeleteMessageCommand, RelativeSource={RelativeSource FindAncestor, AncestorType=ItemsControl}}"
+                                                      CommandParameter="{Binding}" />
+                                        </ContextMenu>
+                                    </controls:MessageBubble.ContextMenu>
+                                </controls:MessageBubble>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="20,0,20,4"
+                            Visibility="{Binding IsTyping, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Border Background="{DynamicResource BubbleInBrush}" CornerRadius="12" Padding="10,6">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="6" Height="6" Margin="2" Fill="{DynamicResource TextSecondaryBrush}" />
+                            <Ellipse Width="6" Height="6" Margin="2" Fill="{DynamicResource TextSecondaryBrush}" />
+                            <Ellipse Width="6" Height="6" Margin="2" Fill="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="печатает..." FontSize="11" Margin="6,0,0,0"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <Border Grid.Row="4" Background="{DynamicResource SurfaceBrush}" Padding="12"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Style="{StaticResource IconButton}" Width="40" Height="40" MinWidth="0" MinHeight="0"
+                                ToolTip="Эмодзи">
+                            <Path Width="18" Height="18" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                  StrokeThickness="1.6"
+                                  Data="M 10 1 A 9 9 0 1 1 10 19 A 9 9 0 1 1 10 1 M 7 8 A 0.5 0.5 0 1 1 7 9 M 13 8 A 0.5 0.5 0 1 1 13 9 M 6 12 C 7 14 13 14 14 12" />
+                        </Button>
+                        <TextBox Grid.Column="1" Style="{StaticResource MessageInputBox}" Margin="8,0"
+                                 Text="{Binding DraftText, UpdateSourceTrigger=PropertyChanged}"
+                                 KeyDown="OnInputKeyDown" />
+                        <Button Grid.Column="2" Style="{StaticResource IconButton}" Width="40" Height="40" MinWidth="0" MinHeight="0"
+                                ToolTip="Прикрепить">
+                            <Path Width="18" Height="18" Stretch="Uniform" Stroke="{DynamicResource TextSecondaryBrush}"
+                                  StrokeThickness="1.8"
+                                  Data="M 14 4 L 8 10 A 3 3 0 0 0 12 14 L 18 8 A 5 5 0 0 0 10 0 L 4 6 A 7 7 0 0 0 14 16" />
+                        </Button>
+                        <Button Grid.Column="3" Margin="8,0,0,0" Style="{StaticResource AccentButton}"
+                                Padding="14,10" Command="{Binding SendMessageCommand}" ToolTip="Отправить">
+                            <ContentControl>
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Content">
+                                            <Setter.Value>
+                                                <Path Width="18" Height="18" Stretch="Uniform" Stroke="White" StrokeThickness="2"
+                                                      Data="M 1 8 L 18 8 M 12 2 L 18 8 L 12 14" />
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasDraft}" Value="False">
+                                                <Setter Property="Content">
+                                                    <Setter.Value>
+                                                        <Path Width="18" Height="18" Stretch="Uniform" Stroke="White" StrokeThickness="2"
+                                                              Data="M 9 2 A 3 3 0 0 1 13 5 L 13 11 A 3 3 0 0 1 7 11 L 7 5 A 3 3 0 0 1 9 2 Z M 4 11 C 4 14 7 16 10 16 C 13 16 16 14 16 11 M 10 16 L 10 19" />
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Visibility="{Binding HasSelectedChat, Converter={StaticResource InverseBoolToVisibilityConverter}}">
+                <Border Width="80" Height="80" CornerRadius="40" Background="{DynamicResource AccentGradientBrush}">
+                    <TextBlock Text="N" Foreground="White" FontWeight="Bold" FontSize="36"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="Выберите чат, чтобы начать общение" Margin="0,20,0,0"
+                           Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
